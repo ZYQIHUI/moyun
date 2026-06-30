@@ -1,0 +1,25 @@
+{
+  "productName": "墨韵 Coding Agent",
+  "version": "0.1.0",
+  "identifier": "com.moyun.coding-agent",
+  "build": {
+    "devUrl": "http://localhost:3000",
+    "frontendDist": "../web/dist",
+    "beforeBuildCommand": "",
+    "beforeDevCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "externalBin": ["sidecar/server"],
+    "resources": ["splash.html"],
+    "icon": ["icons/icon.ico"]
+  }
+}

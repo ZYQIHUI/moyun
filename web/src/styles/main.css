@@ -1,0 +1,269 @@
+/* ================================
+   Moyun Coding Agent — 水墨画风格
+   ================================ */
+
+/* ---- Reset & Base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Ink tones — 焦墨到清墨的层次 */
+  --ink-black: #2b2b2b;
+  --ink-dark: #3a3a3a;
+  --ink-medium: #5c5c5c;
+  --ink-light: #8c8c8c;
+  --ink-wash: #b8b0a0;
+  --ink-faint: #ccc5b5;
+
+  /* Paper tones — 老宣纸/米绫色 */
+  --paper-white: #f0ebe0;
+  --paper-warm: #e6dfd0;
+  --paper-aged: #d9d0be;
+  --paper-deep: #cdc4b2;
+
+  /* Accent colors — 朱砂/翡翠/花青 */
+  --seal-red: #b8352a;
+  --seal-red-light: rgba(184, 53, 42, 0.08);
+  --jade-green: #5b8a72;
+  --jade-green-light: rgba(91, 138, 114, 0.1);
+  --bamboo-green: #6b8e6b;
+  --mountain-blue: #5a7a8a;
+  --mountain-blue-light: rgba(90, 122, 138, 0.1);
+
+  /* Legacy aliases for components */
+  --bg-primary: var(--paper-white);
+  --bg-secondary: var(--paper-warm);
+  --bg-card: var(--paper-warm);
+  --border-color: var(--ink-wash);
+  --text-primary: var(--ink-black);
+  --text-secondary: var(--ink-light);
+  --accent: var(--mountain-blue);
+  --accent-green: var(--jade-green);
+  --accent-red: var(--seal-red);
+  --accent-orange: #b8860b;
+  --accent-cyan: var(--mountain-blue);
+
+  /* Typography */
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Source Code Pro', monospace;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--paper-white);
+  color: var(--ink-black);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+/* Paper texture via layered SVG noise — simulates 宣纸纤维 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='fibers'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.02 0.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fibers)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+#app {
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Element Plus Overrides ---- */
+.el-card {
+  background-color: var(--paper-warm) !important;
+  border-color: var(--ink-wash) !important;
+  color: var(--ink-black) !important;
+}
+
+.el-card__header {
+  border-bottom-color: var(--ink-faint) !important;
+  padding: 12px 16px !important;
+  font-weight: 600;
+  font-family: var(--font-serif);
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  background-color: var(--paper-white) !important;
+  border-color: var(--ink-wash) !important;
+  box-shadow: none !important;
+}
+
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--ink-black) !important;
+}
+
+.el-button--primary {
+  background-color: var(--seal-red) !important;
+  border-color: var(--seal-red) !important;
+}
+
+.el-button--primary:hover {
+  background-color: #a83a30 !important;
+  border-color: #a83a30 !important;
+}
+
+.el-dialog {
+  background-color: var(--paper-warm) !important;
+  border: 1px solid var(--ink-wash);
+  border-radius: 4px !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--ink-faint);
+  font-family: var(--font-serif);
+}
+
+.el-tag {
+  border-radius: 2px !important;
+}
+
+/* ---- Scrollbar — ink wash style ---- */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-wash);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-light);
+}
+
+/* ================================================
+   Dark theme overrides — triggered by [data-dark]
+   ================================================ */
+:root[data-dark],
+[data-dark] {
+  /* Ink tones — warm inverted */
+  --ink-black: #d5d0c5;
+  --ink-dark: #b8b3a5;
+  --ink-medium: #8a857a;
+  --ink-light: #6e6a61;
+  --ink-wash: #4a4740;
+  --ink-faint: #3a3732;
+
+  /* Paper tones — deep ink darkness */
+  --paper-white: #1a1916;
+  --paper-warm: #222119;
+  --paper-aged: #2a2822;
+  --paper-deep: #33302b;
+
+  /* Accent colors — adjusted for dark bg */
+  --seal-red: #c44e42;
+  --seal-red-light: rgba(196, 78, 66, 0.12);
+  --jade-green: #6fa88a;
+  --jade-green-light: rgba(111, 168, 138, 0.12);
+  --mountain-blue: #6d8fa0;
+  --mountain-blue-light: rgba(109, 143, 160, 0.12);
+
+  --bg-primary: var(--paper-white);
+  --bg-secondary: var(--paper-warm);
+  --bg-card: var(--paper-warm);
+  --border-color: var(--ink-wash);
+  --text-primary: var(--ink-black);
+  --text-secondary: var(--ink-light);
+  --accent: var(--mountain-blue);
+}
+
+[data-dark] html,
+[data-dark] body {
+  background-color: var(--paper-white);
+  color: var(--ink-black);
+}
+
+[data-dark] body::before {
+  opacity: 0.12;
+}
+
+/* Element Plus dark overrides */
+[data-dark] .el-card {
+  background-color: var(--paper-warm) !important;
+  border-color: var(--ink-wash) !important;
+  color: var(--ink-black) !important;
+}
+
+[data-dark] .el-input__wrapper,
+[data-dark] .el-textarea__inner {
+  background-color: var(--paper-white) !important;
+  border-color: var(--ink-wash) !important;
+}
+
+[data-dark] .el-input__inner,
+[data-dark] .el-textarea__inner {
+  color: var(--ink-black) !important;
+}
+
+[data-dark] .el-dialog {
+  background-color: var(--paper-warm) !important;
+}
+
+/* ---- Layout helpers ---- */
+.panel-section {
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-medium);
+  font-family: var(--font-serif);
+  letter-spacing: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---- Ink wash utility classes ---- */
+.ink-divider {
+  border: none;
+  border-top: 1px solid var(--ink-faint);
+  margin: 8px 0;
+}
+
+.ink-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+
+.ink-badge-seal {
+  background: var(--seal-red-light);
+  color: var(--seal-red);
+}
+
+.ink-badge-jade {
+  background: var(--jade-green-light);
+  color: var(--jade-green);
+}
+
+.ink-badge-mountain {
+  background: var(--mountain-blue-light);
+  color: var(--mountain-blue);
+}

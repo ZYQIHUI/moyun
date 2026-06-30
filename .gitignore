@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+node_modules/
+web/dist/
+.idea/
+.vscode/
+.moyun-agent/
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/server-*.exe
