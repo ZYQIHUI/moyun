@@ -14,3 +14,4 @@ web/dist/
 # Tauri / Rust
 src-tauri/target/
 src-tauri/server-*.exe
+src-tauri/sidecar/server-*.exe
